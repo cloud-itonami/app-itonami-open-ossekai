@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-open-ossekai
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.openossekaiarbitragejocho.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-open-ossekai")
+  (:iri-base "https://itonami.cloud/ns/open-ossekai-arbitrage-jocho#")
+
+  (class :open-ossekai-arbitrage-jocho/ArbitrageOpportunity
+    (:extends [:kotoba/Resource])
+    (:implements [:open-ossekai-arbitrage-jocho/DomainGovernedArtifact])
+    (:primary-key :open-ossekai-arbitrage-jocho/entityId)
+    (:required [:open-ossekai-arbitrage-jocho/entityId :open-ossekai-arbitrage-jocho/title :open-ossekai-arbitrage-jocho/supplySide :open-ossekai-arbitrage-jocho/demandSide :open-ossekai-arbitrage-jocho/registeredAt :open-ossekai-arbitrage-jocho/isPublic])
+    (:invariant "A sealed JochoAssessment must never expose its plaintext content without successful decryption via the derived passphrase key; the passphras")
+    (:meaning "Enforces that jocho assessments are encrypted with AES-GCM-256 and that the plaintext key is non-extractable in memory, erased on lock or cl"))
+
+  (class :open-ossekai-arbitrage-jocho/JochoAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:open-ossekai-arbitrage-jocho/DomainGovernedArtifact])
+    (:primary-key :open-ossekai-arbitrage-jocho/entityId)
+    (:required [:open-ossekai-arbitrage-jocho/entityId :open-ossekai-arbitrage-jocho/authorDid :open-ossekai-arbitrage-jocho/recipientDid :open-ossekai-arbitrage-jocho/recordedAt :open-ossekai-arbitrage-jocho/isSealed :open-ossekai-arbitrage-jocho/encryptionAlgorithm])
+    (:invariant "No JochoAssessment content is returned to any DID not present in the associated ReadCapEntry set; the read-cap DIDs are bound as AES-GCM add")
+    (:meaning "Ensures that only DIDs explicitly listed in the read-cap (author and designated recipients) may access a sealed jocho assessment."))
+
+  (class :open-ossekai-arbitrage-jocho/PassphraseDerivation
+    (:extends [:kotoba/Resource])
+    (:implements [:open-ossekai-arbitrage-jocho/DomainGovernedArtifact])
+    (:primary-key :open-ossekai-arbitrage-jocho/entityId)
+    (:required [:open-ossekai-arbitrage-jocho/entityId :open-ossekai-arbitrage-jocho/salt :open-ossekai-arbitrage-jocho/iterationCount :open-ossekai-arbitrage-jocho/derivedAt :open-ossekai-arbitrage-jocho/isNonExtractable])
+    (:invariant "Every LocalStoreRecord must reside under the storage key itonami.open-ossekai.v1 with zero external network operations declared (operations:")
+    (:meaning "Guarantees that all records remain within the device-local storage and are never transmitted externally."))
+
+  (class :open-ossekai-arbitrage-jocho/LocalStoreRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:open-ossekai-arbitrage-jocho/DomainGovernedArtifact])
+    (:primary-key :open-ossekai-arbitrage-jocho/entityId)
+    (:required [:open-ossekai-arbitrage-jocho/entityId :open-ossekai-arbitrage-jocho/storageKey :open-ossekai-arbitrage-jocho/collectionName :open-ossekai-arbitrage-jocho/lastModifiedAt :open-ossekai-arbitrage-jocho/isPersisted])
+    (:invariant "An ArbitrageOpportunity record must contain both supplySide and demandSide descriptions and must not include any inferred or speculative ana")
+    (:meaning "Maintains the integrity of the public-good arbitrage catalog as a non-inferential, factual record of supply-demand mismatches."))
+
+  (class :open-ossekai-arbitrage-jocho/ReadCapEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:open-ossekai-arbitrage-jocho/DomainGovernedArtifact])
+    (:primary-key :open-ossekai-arbitrage-jocho/entityId)
+    (:required [:open-ossekai-arbitrage-jocho/entityId :open-ossekai-arbitrage-jocho/did :open-ossekai-arbitrage-jocho/role :open-ossekai-arbitrage-jocho/grantedAt])
+    (:invariant "If the PassphraseDerivation record is deleted or the passphrase is forgotten, no decryption path exists; the 'erase all records' operation m")
+    (:meaning "Documents the irreversible consequence of passphrase loss — sealed assessments become permanently unreadable by anyone."))
+
+  (relation :open-ossekai-arbitrage-jocho/arbitrageHasJochoAssessment
+    (:from :open-ossekai-arbitrage-jocho/ArbitrageOpportunity)
+    (:to :open-ossekai-arbitrage-jocho/JochoAssessment)
+    (:foreign-key :open-ossekai-arbitrage-jocho/entityId))
+
+  (relation :open-ossekai-arbitrage-jocho/jochoAssessmentHasReadCap
+    (:from :open-ossekai-arbitrage-jocho/JochoAssessment)
+    (:to :open-ossekai-arbitrage-jocho/ReadCapEntry)
+    (:foreign-key :open-ossekai-arbitrage-jocho/entityId))
+
+  (relation :open-ossekai-arbitrage-jocho/jochoAssessmentHasPassphraseDerivation
+    (:from :open-ossekai-arbitrage-jocho/JochoAssessment)
+    (:to :open-ossekai-arbitrage-jocho/PassphraseDerivation)
+    (:foreign-key :open-ossekai-arbitrage-jocho/entityId))
+
+  (relation :open-ossekai-arbitrage-jocho/arbitrageOpportunityHasLocalRecord
+    (:from :open-ossekai-arbitrage-jocho/ArbitrageOpportunity)
+    (:to :open-ossekai-arbitrage-jocho/LocalStoreRecord)
+    (:foreign-key :open-ossekai-arbitrage-jocho/entityId))
+
+  (relation :open-ossekai-arbitrage-jocho/jochoAssessmentHasLocalRecord
+    (:from :open-ossekai-arbitrage-jocho/JochoAssessment)
+    (:to :open-ossekai-arbitrage-jocho/LocalStoreRecord)
+    (:foreign-key :open-ossekai-arbitrage-jocho/entityId))
+
+  (action :open-ossekai-arbitrage-jocho/register-arbitrage-opportunity
+    (:target :open-ossekai-arbitrage-jocho/ArbitrageOpportunity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new supply-demand mismatch as a public-good catalog entry in the local store."))
+
+  (action :open-ossekai-arbitrage-jocho/record-jocho-assessment
+    (:target :open-ossekai-arbitrage-jocho/JochoAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent."))
+
+  (action :open-ossekai-arbitrage-jocho/derive-passphrase-key
+    (:target :open-ossekai-arbitrage-jocho/PassphraseDerivation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations."))
+
+  (action :open-ossekai-arbitrage-jocho/grant-read-cap
+    (:target :open-ossekai-arbitrage-jocho/ReadCapEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a DID to the read-cap list of a sealed jocho assessment, authorizing that DID to decrypt and read the record."))
+
+  (action :open-ossekai-arbitrage-jocho/persist-local-store-record
+    (:target :open-ossekai-arbitrage-jocho/LocalStoreRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails."))
+
+)
