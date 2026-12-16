@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ArbitrageOpportunity } from './ArbitrageOpportunity.js';
-import type { JochoAssessment } from './JochoAssessment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +17,32 @@ import type {
 
 export namespace LocalStoreRecord {
   export type PropertyKeys =
-    | 'collectionName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPersisted'
-    | 'lastModifiedAt'
-    | 'storageKey'
+    | 'ontologyVerificationState'
+    | 'persistedAt'
+    | 'recordType'
+    | 'repositoryAnchorId'
+    | 'storeKey'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly arbitrageOpportunity: $SingleLinkAccessor<ArbitrageOpportunity>;
-    readonly jochoAssessment: $SingleLinkAccessor<JochoAssessment>;
+    readonly storeRecords: ArbitrageOpportunity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectionName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectionName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +82,33 @@ export namespace LocalStoreRecord {
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorageKey'
+     *   display name: 'PersistedAt'
      */
-    readonly storageKey: $PropType['string'] | undefined;
+    readonly persistedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RecordType'
+     */
+    readonly recordType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StoreKey'
+     */
+    readonly storeKey: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +151,7 @@ export interface LocalStoreRecord extends $ObjectTypeDefinition {
     strictProps: LocalStoreRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'LocalStoreRecord';
-    description: 'A record persisted in the device-local storage under the itonami.open-ossekai.v1 key.';
+    description: 'A record persisted in the device-local store (localStorage key itonami.open-ossekai.v1).';
     displayName: 'Local Store Record';
     icon: {
       type: 'blueprint';
@@ -141,14 +160,13 @@ export interface LocalStoreRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arbitrageOpportunity: $ObjectMetadata.Link<ArbitrageOpportunity, false>;
-      jochoAssessment: $ObjectMetadata.Link<JochoAssessment, false>;
+      storeRecords: $ObjectMetadata.Link<ArbitrageOpportunity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +175,9 @@ export interface LocalStoreRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CollectionName'
+       *   display name: 'CanonicalTargetId'
        */
-      collectionName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +217,33 @@ export interface LocalStoreRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorageKey'
+       *   display name: 'PersistedAt'
        */
-      storageKey: $PropertyDef<'string', 'nullable', 'single'>;
+      persistedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RecordType'
+       */
+      recordType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StoreKey'
+       */
+      storeKey: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

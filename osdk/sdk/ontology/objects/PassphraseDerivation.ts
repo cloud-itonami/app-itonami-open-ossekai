@@ -17,6 +17,7 @@ import type {
 
 export namespace PassphraseDerivation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'derivedAt'
     | 'egressPermitted'
@@ -25,15 +26,23 @@ export namespace PassphraseDerivation {
     | 'governanceStatus'
     | 'isNonExtractable'
     | 'iterationCount'
-    | 'salt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'saltDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly jochoAssessments: $SingleLinkAccessor<JochoAssessment>;
+    readonly derivations: JochoAssessment.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace PassphraseDerivation {
     /**
      *   property status: active
      *
-     *   display name: 'Salt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly salt: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SaltDigest'
+     */
+    readonly saltDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface PassphraseDerivation extends $ObjectTypeDefinition {
     strictProps: PassphraseDerivation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PassphraseDerivation';
-    description: 'Metadata about the PBKDF2-SHA256 key derivation process used to protect sealed jocho assessments.';
+    description: 'Metadata about PBKDF2-SHA256 passphrase derivation used to wrap encryption keys.';
     displayName: 'Passphrase Derivation';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,24 @@ export interface PassphraseDerivation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jochoAssessments: $ObjectMetadata.Link<JochoAssessment, false>;
+      derivations: $ObjectMetadata.Link<JochoAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface PassphraseDerivation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Salt'
+       *   display name: 'OntologyVerificationState'
        */
-      salt: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SaltDigest'
+       */
+      saltDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

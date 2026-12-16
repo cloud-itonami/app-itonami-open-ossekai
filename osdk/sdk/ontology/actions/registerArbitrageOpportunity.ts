@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerArbitrageOpportunity {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,6 +41,12 @@ export namespace registerArbitrageOpportunity {
       nullable: false;
       type: 'string';
     };
+    estimatedMagnitude: {
+      displayName: 'EstimatedMagnitude';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,11 +65,23 @@ export namespace registerArbitrageOpportunity {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     registeredAt: {
       displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     supplySide: {
       displayName: 'SupplySide';
@@ -86,9 +110,11 @@ export namespace registerArbitrageOpportunity {
   };
 
   /**
-   * Registers a new supply-demand mismatch as a public-good catalog entry in the local store.
+   * Registers a new supply-demand mismatch as a public-good catalog entry.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly demandSide: ActionParam.PrimitiveType<'string'>;
@@ -97,13 +123,19 @@ export namespace registerArbitrageOpportunity {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly estimatedMagnitude?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isPublic?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly supplySide: ActionParam.PrimitiveType<'string'>;
 
@@ -117,7 +149,7 @@ export namespace registerArbitrageOpportunity {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Registers a new supply-demand mismatch as a public-good catalog entry in the local store.
+     * Registers a new supply-demand mismatch as a public-good catalog entry.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerArbitrageOpportunity.Params,
@@ -132,20 +164,24 @@ export namespace registerArbitrageOpportunity {
 }
 
 /**
- * Registers a new supply-demand mismatch as a public-good catalog entry in the local store.
+ * Registers a new supply-demand mismatch as a public-good catalog entry.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} demandSide
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"double">} [estimatedMagnitude]
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublic]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} supplySide
  * @param {ActionParam.PrimitiveType<"string">} title
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,7 +190,7 @@ export namespace registerArbitrageOpportunity {
 export interface registerArbitrageOpportunity extends ActionDefinition<registerArbitrageOpportunity.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerArbitrageOpportunity';
-    description: 'Registers a new supply-demand mismatch as a public-good catalog entry in the local store.';
+    description: 'Registers a new supply-demand mismatch as a public-good catalog entry.';
     displayName: 'Register Arbitrage Opportunity';
     modifiedEntities: {
       ArbitrageOpportunity: {

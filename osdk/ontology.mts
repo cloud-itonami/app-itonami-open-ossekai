@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-open-ossekai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objArbitrageOpportunity = defineObject({
   apiName: "ArbitrageOpportunity",
   displayName: "Arbitrage Opportunity",
   pluralDisplayName: "Arbitrage Opportunitys",
-  description: "A recorded supply-demand mismatch (arbitrage opportunity) catalogued as a public-good artifact within the Ossekai domain.",
+  description: "A cataloged supply-demand mismatch (arbitrage opportunity) recorded as a public-good artifact.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,16 @@ export const objArbitrageOpportunity = defineObject({
     title: str(),
     supplySide: str(),
     demandSide: str(),
+    estimatedMagnitude: dbl(),
     registeredAt: ts(),
     isPublic: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,7 +156,7 @@ export const objJochoAssessment = defineObject({
   apiName: "JochoAssessment",
   displayName: "Jocho Assessment",
   pluralDisplayName: "Jocho Assessments",
-  description: "A sealed, AES-GCM-256 encrypted emotional assessment recorded with the author's explicit consent.",
+  description: "A sealed, consent-based emotional assessment encrypted with AES-GCM-256 and stored locally.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -116,13 +164,17 @@ export const objJochoAssessment = defineObject({
     entityId: str(),
     authorDid: str(),
     recipientDid: str(),
-    recordedAt: ts(),
+    jochoIntensity: dbl(),
+    assessmentAt: ts(),
     isSealed: bool(),
     encryptionAlgorithm: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,43 +184,23 @@ export const objPassphraseDerivation = defineObject({
   apiName: "PassphraseDerivation",
   displayName: "Passphrase Derivation",
   pluralDisplayName: "Passphrase Derivations",
-  description: "Metadata about the PBKDF2-SHA256 key derivation process used to protect sealed jocho assessments.",
+  description: "Metadata about PBKDF2-SHA256 passphrase derivation used to wrap encryption keys.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    salt: str(),
+    saltDigest: str(),
     iterationCount: int(),
     derivedAt: ts(),
     isNonExtractable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objLocalStoreRecord = defineObject({
-  apiName: "LocalStoreRecord",
-  displayName: "Local Store Record",
-  pluralDisplayName: "Local Store Records",
-  description: "A record persisted in the device-local storage under the itonami.open-ossekai.v1 key.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    storageKey: str(),
-    collectionName: str(),
-    lastModifiedAt: ts(),
-    isPersisted: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -178,144 +210,197 @@ export const objReadCapEntry = defineObject({
   apiName: "ReadCapEntry",
   displayName: "Read Cap Entry",
   pluralDisplayName: "Read Cap Entrys",
-  description: "An entry in the read-cap list determining which DIDs may access a sealed jocho assessment.",
+  description: "An access-control entry governing who may read a sealed jocho assessment.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    did: str(),
-    role: str(),
+    grantedToDid: str(),
     grantedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isRevoked: bool(),
+    scope: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkArbitrageHasJochoAssessment = defineLink({
-  apiName: "arbitrageHasJochoAssessment",
+export const objLocalStoreRecord = defineObject({
+  apiName: "LocalStoreRecord",
+  displayName: "Local Store Record",
+  pluralDisplayName: "Local Store Records",
+  description: "A record persisted in the device-local store (localStorage key itonami.open-ossekai.v1).",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    storeKey: str(),
+    recordType: str(),
+    persistedAt: ts(),
+    isPersisted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkJochoAssessmentForOpportunity = defineLink({
+  apiName: "jochoAssessmentForOpportunity",
   one: {
+    object: objJochoAssessment,
+    metadata: {
+      apiName: "assessments",
+      displayName: "assessments",
+      pluralDisplayName: "assessments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objArbitrageOpportunity,
     metadata: {
-      apiName: "jochoAssessments",
-      displayName: "jochoAssessments",
-      pluralDisplayName: "jochoAssessments",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objJochoAssessment,
-    metadata: {
-      apiName: "arbitrageOpportunity",
-      displayName: "arbitrageOpportunity",
-      pluralDisplayName: "arbitrageOpportunity",
+      apiName: "opportunity",
+      displayName: "opportunity",
+      pluralDisplayName: "opportunity",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkJochoAssessmentHasReadCap = defineLink({
-  apiName: "jochoAssessmentHasReadCap",
+export const linkPassphraseDerivationForJocho = defineLink({
+  apiName: "passphraseDerivationForJocho",
   one: {
-    object: objJochoAssessment,
-    metadata: {
-      apiName: "readCapEntries",
-      displayName: "readCapEntries",
-      pluralDisplayName: "readCapEntries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objReadCapEntry,
-    metadata: {
-      apiName: "jochoAssessment",
-      displayName: "jochoAssessment",
-      pluralDisplayName: "jochoAssessment",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkJochoAssessmentHasPassphraseDerivation = defineLink({
-  apiName: "jochoAssessmentHasPassphraseDerivation",
-  one: {
-    object: objJochoAssessment,
-    metadata: {
-      apiName: "passphraseDerivation",
-      displayName: "passphraseDerivation",
-      pluralDisplayName: "passphraseDerivation",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objPassphraseDerivation,
     metadata: {
-      apiName: "jochoAssessments",
-      displayName: "jochoAssessments",
-      pluralDisplayName: "jochoAssessments",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkArbitrageOpportunityHasLocalRecord = defineLink({
-  apiName: "arbitrageOpportunityHasLocalRecord",
-  one: {
-    object: objArbitrageOpportunity,
-    metadata: {
-      apiName: "localRecords",
-      displayName: "localRecords",
-      pluralDisplayName: "localRecords",
+      apiName: "derivations",
+      displayName: "derivations",
+      pluralDisplayName: "derivations",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objLocalStoreRecord,
-    metadata: {
-      apiName: "arbitrageOpportunity",
-      displayName: "arbitrageOpportunity",
-      pluralDisplayName: "arbitrageOpportunity",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkJochoAssessmentHasLocalRecord = defineLink({
-  apiName: "jochoAssessmentHasLocalRecord",
-  one: {
     object: objJochoAssessment,
     metadata: {
-      apiName: "localRecords",
-      displayName: "localRecords",
-      pluralDisplayName: "localRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objLocalStoreRecord,
-    metadata: {
-      apiName: "jochoAssessment",
-      displayName: "jochoAssessment",
-      pluralDisplayName: "jochoAssessment",
+      apiName: "assessment",
+      displayName: "assessment",
+      pluralDisplayName: "assessment",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkReadCapForJocho = defineLink({
+  apiName: "readCapForJocho",
+  one: {
+    object: objReadCapEntry,
+    metadata: {
+      apiName: "readCaps",
+      displayName: "readCaps",
+      pluralDisplayName: "readCaps",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJochoAssessment,
+    metadata: {
+      apiName: "assessmentRef3",
+      displayName: "assessmentRef3",
+      pluralDisplayName: "assessmentRef3",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkLocalStoreRecordForOpportunity = defineLink({
+  apiName: "localStoreRecordForOpportunity",
+  one: {
+    object: objLocalStoreRecord,
+    metadata: {
+      apiName: "storeRecords",
+      displayName: "storeRecords",
+      pluralDisplayName: "storeRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArbitrageOpportunity,
+    metadata: {
+      apiName: "opportunityRef4",
+      displayName: "opportunityRef4",
+      pluralDisplayName: "opportunityRef4",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "openOssekaiToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "openOssekaiGovernedRecords",
+      displayName: "openOssekaiGovernedRecords",
+      pluralDisplayName: "openOssekaiGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArbitrageOpportunity,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "openOssekaiToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "openOssekaiDomainItems",
+      displayName: "openOssekaiDomainItems",
+      pluralDisplayName: "openOssekaiDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArbitrageOpportunity,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionRegisterArbitrageOpportunity = defineCreateObjectAction({
   objectType: objArbitrageOpportunity,
   apiName: "register-arbitrage-opportunity",
   displayName: "Register Arbitrage Opportunity",
-  description: "Registers a new supply-demand mismatch as a public-good catalog entry in the local store.",
+  description: "Registers a new supply-demand mismatch as a public-good catalog entry.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -334,13 +419,13 @@ export const actionRecordJochoAssessment = defineCreateObjectAction({
   objectType: objJochoAssessment,
   apiName: "record-jocho-assessment",
   displayName: "Record Jocho Assessment",
-  description: "Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.",
+  description: "Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     authorDid: reqStr(),
     recipientDid: reqStr(),
-    recordedAt: reqTs(),
+    jochoIntensity: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -353,11 +438,11 @@ export const actionDerivePassphraseKey = defineCreateObjectAction({
   objectType: objPassphraseDerivation,
   apiName: "derive-passphrase-key",
   displayName: "Derive Passphrase Key",
-  description: "Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.",
+  description: "Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    salt: reqStr(),
+    saltDigest: reqStr(),
     iterationCount: reqInt(),
     derivedAt: reqTs(),
     egressPermitted: reqBool(),
@@ -372,13 +457,13 @@ export const actionGrantReadCap = defineCreateObjectAction({
   objectType: objReadCapEntry,
   apiName: "grant-read-cap",
   displayName: "Grant Read Cap",
-  description: "Adds a DID to the read-cap list of a sealed jocho assessment, authorizing that DID to decrypt and read the record.",
+  description: "Grants a DID read permission on a sealed jocho assessment.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    did: reqStr(),
-    role: reqStr(),
+    grantedToDid: reqStr(),
     grantedAt: reqTs(),
+    isRevoked: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -391,13 +476,13 @@ export const actionPersistLocalStoreRecord = defineCreateObjectAction({
   objectType: objLocalStoreRecord,
   apiName: "persist-local-store-record",
   displayName: "Persist Local Store Record",
-  description: "Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.",
+  description: "Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    storageKey: reqStr(),
-    collectionName: reqStr(),
-    lastModifiedAt: reqTs(),
+    storeKey: reqStr(),
+    recordType: reqStr(),
+    persistedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
