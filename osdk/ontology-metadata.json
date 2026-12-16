@@ -2,7 +2,7 @@
   "actionTypes": {
     "derive-passphrase-key": {
       "apiName": "derive-passphrase-key",
-      "description": "Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.",
+      "description": "Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.",
       "displayName": "Derive Passphrase Key",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -127,12 +136,30 @@
           "required": true,
           "typeClasses": []
         },
-        "salt": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Salt",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "saltDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SaltDigest",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "grant-read-cap": {
       "apiName": "grant-read-cap",
-      "description": "Adds a DID to the read-cap list of a sealed jocho assessment, authorizing that DID to decrypt and read the record.",
+      "description": "Grants a DID read permission on a sealed jocho assessment.",
       "displayName": "Grant Read Cap",
       "operations": [
         {
@@ -169,21 +196,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "did": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Did",
           "required": true,
           "typeClasses": []
         },
@@ -276,13 +303,49 @@
           "required": true,
           "typeClasses": []
         },
-        "role": {
+        "grantedToDid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Role",
+          "displayName": "GrantedToDid",
           "required": true,
+          "typeClasses": []
+        },
+        "isRevoked": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsRevoked",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "scope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Scope",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -309,7 +372,7 @@
     },
     "persist-local-store-record": {
       "apiName": "persist-local-store-record",
-      "description": "Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.",
+      "description": "Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.",
       "displayName": "Persist Local Store Record",
       "operations": [
         {
@@ -318,13 +381,13 @@
         }
       ],
       "parameters": {
-        "collectionName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CollectionName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -425,21 +488,48 @@
           "required": false,
           "typeClasses": []
         },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "storageKey": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorageKey",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "persistedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PersistedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "recordType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RecordType",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "storeKey": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "StoreKey",
           "required": true,
           "typeClasses": []
         },
@@ -467,7 +557,7 @@
     },
     "record-jocho-assessment": {
       "apiName": "record-jocho-assessment",
-      "description": "Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.",
+      "description": "Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.",
       "displayName": "Record Jocho Assessment",
       "operations": [
         {
@@ -476,6 +566,15 @@
         }
       ],
       "parameters": {
+        "assessmentAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "AssessmentAt",
+          "required": false,
+          "typeClasses": []
+        },
         "authorDid": {
           "dataType": {
             "type": "string"
@@ -483,6 +582,15 @@
           "description": "",
           "displayName": "AuthorDid",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -592,6 +700,24 @@
           "required": false,
           "typeClasses": []
         },
+        "jochoIntensity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "JochoIntensity",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "recipientDid": {
           "dataType": {
             "type": "string"
@@ -601,13 +727,13 @@
           "required": true,
           "typeClasses": []
         },
-        "recordedAt": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecordedAt",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -634,7 +760,7 @@
     },
     "register-arbitrage-opportunity": {
       "apiName": "register-arbitrage-opportunity",
-      "description": "Registers a new supply-demand mismatch as a public-good catalog entry in the local store.",
+      "description": "Registers a new supply-demand mismatch as a public-good catalog entry.",
       "displayName": "Register Arbitrage Opportunity",
       "operations": [
         {
@@ -643,6 +769,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -677,6 +812,15 @@
           "description": "",
           "displayName": "EntityId",
           "required": true,
+          "typeClasses": []
+        },
+        "estimatedMagnitude": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "EstimatedMagnitude",
+          "required": false,
           "typeClasses": []
         },
         "executionMode": {
@@ -750,12 +894,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -802,117 +964,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-open-ossekai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ArbitrageOpportunity": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -921,19 +1075,39 @@
       },
       "linkTypes": [
         {
-          "apiName": "jochoAssessments",
-          "cardinality": "MANY",
-          "displayName": "jochoAssessments",
-          "linkTypeRid": "ri.ArbitrageOpportunity.arbitrage-has-jocho-assessment.JochoAssessment",
+          "apiName": "opportunity",
+          "cardinality": "ONE",
+          "displayName": "opportunity",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-for-opportunity.ArbitrageOpportunity",
           "objectTypeApiName": "JochoAssessment",
           "status": "ACTIVE"
         },
         {
-          "apiName": "localRecords",
-          "cardinality": "MANY",
-          "displayName": "localRecords",
-          "linkTypeRid": "ri.ArbitrageOpportunity.arbitrage-opportunity-has-local-record.LocalStoreRecord",
+          "apiName": "opportunityRef4",
+          "cardinality": "ONE",
+          "displayName": "opportunityRef4",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.LocalStoreRecord.local-store-record-for-opportunity.ArbitrageOpportunity",
           "objectTypeApiName": "LocalStoreRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-ossekai-to-repository-anchor.ArbitrageOpportunity",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-ossekai-to-canonical-parent.ArbitrageOpportunity",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -941,7 +1115,7 @@
         "aliases": [],
         "apiName": "ArbitrageOpportunity",
         "datasources": [],
-        "description": "A recorded supply-demand mismatch (arbitrage opportunity) catalogued as a public-good artifact within the Ossekai domain.",
+        "description": "A cataloged supply-demand mismatch (arbitrage opportunity) recorded as a public-good artifact.",
         "displayName": "Arbitrage Opportunity",
         "icon": {
           "color": "#2D72D2",
@@ -951,6 +1125,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ArbitrageOpportunity.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -999,6 +1185,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "estimatedMagnitude": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "EstimatedMagnitude",
+            "rid": "ri.ArbitrageOpportunity.estimatedMagnitude",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1035,12 +1233,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ArbitrageOpportunity.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "RegisteredAt",
             "rid": "ri.ArbitrageOpportunity.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ArbitrageOpportunity.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1105,7 +1327,7 @@
     "JochoAssessment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1114,36 +1336,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "arbitrageOpportunity",
-          "cardinality": "ONE",
-          "displayName": "arbitrageOpportunity",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ArbitrageOpportunity.arbitrage-has-jocho-assessment.JochoAssessment",
+          "apiName": "assessments",
+          "cardinality": "MANY",
+          "displayName": "assessments",
+          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-for-opportunity.ArbitrageOpportunity",
           "objectTypeApiName": "ArbitrageOpportunity",
           "status": "ACTIVE"
         },
         {
-          "apiName": "readCapEntries",
-          "cardinality": "MANY",
-          "displayName": "readCapEntries",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-read-cap.ReadCapEntry",
-          "objectTypeApiName": "ReadCapEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "passphraseDerivation",
-          "cardinality": "MANY",
-          "displayName": "passphraseDerivation",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-passphrase-derivation.PassphraseDerivation",
+          "apiName": "assessment",
+          "cardinality": "ONE",
+          "displayName": "assessment",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.PassphraseDerivation.passphrase-derivation-for-jocho.JochoAssessment",
           "objectTypeApiName": "PassphraseDerivation",
           "status": "ACTIVE"
         },
         {
-          "apiName": "localRecords",
-          "cardinality": "MANY",
-          "displayName": "localRecords",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-local-record.LocalStoreRecord",
-          "objectTypeApiName": "LocalStoreRecord",
+          "apiName": "assessmentRef3",
+          "cardinality": "ONE",
+          "displayName": "assessmentRef3",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ReadCapEntry.read-cap-for-jocho.JochoAssessment",
+          "objectTypeApiName": "ReadCapEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1151,7 +1366,7 @@
         "aliases": [],
         "apiName": "JochoAssessment",
         "datasources": [],
-        "description": "A sealed, AES-GCM-256 encrypted emotional assessment recorded with the author's explicit consent.",
+        "description": "A sealed, consent-based emotional assessment encrypted with AES-GCM-256 and stored locally.",
         "displayName": "Jocho Assessment",
         "icon": {
           "color": "#2D72D2",
@@ -1161,12 +1376,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "assessmentAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "AssessmentAt",
+            "rid": "ri.JochoAssessment.assessmentAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "authorDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "AuthorDid",
             "rid": "ri.JochoAssessment.authorDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JochoAssessment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1257,6 +1496,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "jochoIntensity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "JochoIntensity",
+            "rid": "ri.JochoAssessment.jochoIntensity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JochoAssessment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "recipientDid": {
             "dataType": {
               "type": "string"
@@ -1269,12 +1532,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.JochoAssessment.recordedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JochoAssessment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1315,7 +1578,7 @@
     "LocalStoreRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1324,21 +1587,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "arbitrageOpportunity",
-          "cardinality": "ONE",
-          "displayName": "arbitrageOpportunity",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ArbitrageOpportunity.arbitrage-opportunity-has-local-record.LocalStoreRecord",
+          "apiName": "storeRecords",
+          "cardinality": "MANY",
+          "displayName": "storeRecords",
+          "linkTypeRid": "ri.LocalStoreRecord.local-store-record-for-opportunity.ArbitrageOpportunity",
           "objectTypeApiName": "ArbitrageOpportunity",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "jochoAssessment",
-          "cardinality": "ONE",
-          "displayName": "jochoAssessment",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-local-record.LocalStoreRecord",
-          "objectTypeApiName": "JochoAssessment",
           "status": "ACTIVE"
         }
       ],
@@ -1346,7 +1599,7 @@
         "aliases": [],
         "apiName": "LocalStoreRecord",
         "datasources": [],
-        "description": "A record persisted in the device-local storage under the itonami.open-ossekai.v1 key.",
+        "description": "A record persisted in the device-local store (localStorage key itonami.open-ossekai.v1).",
         "displayName": "Local Store Record",
         "icon": {
           "color": "#2D72D2",
@@ -1356,12 +1609,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "collectionName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CollectionName",
-            "rid": "ri.LocalStoreRecord.collectionName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LocalStoreRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1440,24 +1693,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.LocalStoreRecord.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LocalStoreRecord.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storageKey": {
+          "persistedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PersistedAt",
+            "rid": "ri.LocalStoreRecord.persistedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "recordType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StorageKey",
-            "rid": "ri.LocalStoreRecord.storageKey",
+            "displayName": "RecordType",
+            "rid": "ri.LocalStoreRecord.recordType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LocalStoreRecord.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "storeKey": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "StoreKey",
+            "rid": "ri.LocalStoreRecord.storeKey",
             "status": {
               "type": "active"
             },
@@ -1498,7 +1787,7 @@
     "PassphraseDerivation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1507,11 +1796,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "jochoAssessments",
-          "cardinality": "ONE",
-          "displayName": "jochoAssessments",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-passphrase-derivation.PassphraseDerivation",
+          "apiName": "derivations",
+          "cardinality": "MANY",
+          "displayName": "derivations",
+          "linkTypeRid": "ri.PassphraseDerivation.passphrase-derivation-for-jocho.JochoAssessment",
           "objectTypeApiName": "JochoAssessment",
           "status": "ACTIVE"
         }
@@ -1520,7 +1808,7 @@
         "aliases": [],
         "apiName": "PassphraseDerivation",
         "datasources": [],
-        "description": "Metadata about the PBKDF2-SHA256 key derivation process used to protect sealed jocho assessments.",
+        "description": "Metadata about PBKDF2-SHA256 passphrase derivation used to wrap encryption keys.",
         "displayName": "Passphrase Derivation",
         "icon": {
           "color": "#2D72D2",
@@ -1530,6 +1818,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PassphraseDerivation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1626,12 +1926,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "salt": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Salt",
-            "rid": "ri.PassphraseDerivation.salt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PassphraseDerivation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PassphraseDerivation.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "saltDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SaltDigest",
+            "rid": "ri.PassphraseDerivation.saltDigest",
             "status": {
               "type": "active"
             },
@@ -1672,7 +1996,7 @@
     "ReadCapEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1681,11 +2005,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "jochoAssessment",
-          "cardinality": "ONE",
-          "displayName": "jochoAssessment",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.JochoAssessment.jocho-assessment-has-read-cap.ReadCapEntry",
+          "apiName": "readCaps",
+          "cardinality": "MANY",
+          "displayName": "readCaps",
+          "linkTypeRid": "ri.ReadCapEntry.read-cap-for-jocho.JochoAssessment",
           "objectTypeApiName": "JochoAssessment",
           "status": "ACTIVE"
         }
@@ -1694,7 +2017,7 @@
         "aliases": [],
         "apiName": "ReadCapEntry",
         "datasources": [],
-        "description": "An entry in the read-cap list determining which DIDs may access a sealed jocho assessment.",
+        "description": "An access-control entry governing who may read a sealed jocho assessment.",
         "displayName": "Read Cap Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1704,24 +2027,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.ReadCapEntry.createdAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReadCapEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "did": {
+          "createdAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Did",
-            "rid": "ri.ReadCapEntry.did",
+            "displayName": "CreatedAt",
+            "rid": "ri.ReadCapEntry.createdAt",
             "status": {
               "type": "active"
             },
@@ -1788,12 +2111,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "role": {
+          "grantedToDid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Role",
-            "rid": "ri.ReadCapEntry.role",
+            "displayName": "GrantedToDid",
+            "rid": "ri.ReadCapEntry.grantedToDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isRevoked": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsRevoked",
+            "rid": "ri.ReadCapEntry.isRevoked",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReadCapEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReadCapEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "scope": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Scope",
+            "rid": "ri.ReadCapEntry.scope",
             "status": {
               "type": "active"
             },
@@ -1830,54 +2201,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openOssekaiGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "openOssekaiGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.open-ossekai-to-repository-anchor.ArbitrageOpportunity",
+          "objectTypeApiName": "ArbitrageOpportunity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "openOssekaiDomainItems",
+          "cardinality": "MANY",
+          "displayName": "openOssekaiDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.open-ossekai-to-canonical-parent.ArbitrageOpportunity",
+          "objectTypeApiName": "ArbitrageOpportunity",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiOpenOssekai",
-    "description": "A local-first ontology for recording supply-demand arbitrage opportunities and consent-based emotional (jocho) assessments as sealed, encrypted records within a Tauri desktop/mobile application.",
+    "description": "A local-first ontology for cataloging supply-demand arbitrage opportunities and recording consent-based emotional (jocho) assessments with encrypted local storage.",
     "displayName": "Open Ossekai Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-open-ossekai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,10 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace recordJochoAssessment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    assessmentAt: {
+      displayName: 'AssessmentAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     authorDid: {
       displayName: 'AuthorDid';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,17 +71,29 @@ export namespace recordJochoAssessment {
       nullable: true;
       type: 'boolean';
     };
+    jochoIntensity: {
+      displayName: 'JochoIntensity';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     recipientDid: {
       displayName: 'RecipientDid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    recordedAt: {
-      displayName: 'RecordedAt';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,10 +110,14 @@ export namespace recordJochoAssessment {
   };
 
   /**
-   * Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.
+   * Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.
    */
   export interface Params {
+    readonly assessmentAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly authorDid: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +133,13 @@ export namespace recordJochoAssessment {
 
     readonly isSealed?: ActionParam.PrimitiveType<'boolean'> | null;
 
+    readonly jochoIntensity: ActionParam.PrimitiveType<'double'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly recipientDid: ActionParam.PrimitiveType<'string'>;
 
-    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace recordJochoAssessment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.
+     * Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordJochoAssessment.Params,
@@ -132,13 +164,15 @@ export namespace recordJochoAssessment {
 }
 
 /**
- * Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.
+ * Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"timestamp">} [assessmentAt]
  * @param {ActionParam.PrimitiveType<"string">} authorDid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} [encryptionAlgorithm]
@@ -146,15 +180,17 @@ export namespace recordJochoAssessment {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isSealed]
+ * @param {ActionParam.PrimitiveType<"double">} jochoIntensity
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} recipientDid
- * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordJochoAssessment extends ActionDefinition<recordJochoAssessment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordJochoAssessment';
-    description: "Records an emotional assessment as a sealed, AES-GCM-256 encrypted entry with the author's explicit consent.";
+    description: 'Records a consent-based emotional assessment, sealed and encrypted with AES-GCM-256.';
     displayName: 'Record Jocho Assessment';
     modifiedEntities: {
       JochoAssessment: {

@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ArbitrageOpportunity,
+  RepositoryAnchor,
   JochoAssessment,
   LocalStoreRecord,
+  SekaiShushuDomain,
   PassphraseDerivation,
   ReadCapEntry,
 } from './ontology/objects.js';

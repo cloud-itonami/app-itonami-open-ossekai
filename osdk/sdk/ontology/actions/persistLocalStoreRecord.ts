@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace persistLocalStoreRecord {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    collectionName: {
-      displayName: 'CollectionName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -53,14 +53,32 @@ export namespace persistLocalStoreRecord {
       nullable: true;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    persistedAt: {
+      displayName: 'PersistedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    storageKey: {
-      displayName: 'StorageKey';
+    recordType: {
+      displayName: 'RecordType';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    storeKey: {
+      displayName: 'StoreKey';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,10 +98,10 @@ export namespace persistLocalStoreRecord {
   };
 
   /**
-   * Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.
+   * Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.
    */
   export interface Params {
-    readonly collectionName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,9 +115,15 @@ export namespace persistLocalStoreRecord {
 
     readonly isPersisted?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly lastModifiedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly storageKey: ActionParam.PrimitiveType<'string'>;
+    readonly persistedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly recordType: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly storeKey: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace persistLocalStoreRecord {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.
+     * Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: persistLocalStoreRecord.Params,
@@ -124,28 +148,31 @@ export namespace persistLocalStoreRecord {
 }
 
 /**
- * Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.
+ * Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} collectionName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPersisted]
- * @param {ActionParam.PrimitiveType<"timestamp">} lastModifiedAt
- * @param {ActionParam.PrimitiveType<"string">} storageKey
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} persistedAt
+ * @param {ActionParam.PrimitiveType<"string">} recordType
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} storeKey
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface persistLocalStoreRecord extends ActionDefinition<persistLocalStoreRecord.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'persistLocalStoreRecord';
-    description: 'Persists a domain record to device-local storage under the itonami.open-ossekai.v1 key, displaying an error if persistence fails.';
+    description: 'Persists a domain record into the device-local store under the itonami.open-ossekai.v1 key.';
     displayName: 'Persist Local Store Record';
     modifiedEntities: {
       LocalStoreRecord: {

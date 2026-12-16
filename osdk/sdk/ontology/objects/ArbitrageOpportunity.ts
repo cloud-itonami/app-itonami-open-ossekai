@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { JochoAssessment } from './JochoAssessment.js';
 import type { LocalStoreRecord } from './LocalStoreRecord.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,37 @@ import type {
 
 export namespace ArbitrageOpportunity {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'demandSide'
     | 'egressPermitted'
     | 'entityId'
+    | 'estimatedMagnitude'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublic'
+    | 'ontologyVerificationState'
     | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'supplySide'
     | 'title'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly jochoAssessments: JochoAssessment.ObjectSet;
-    readonly localRecords: LocalStoreRecord.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly opportunity: $SingleLinkAccessor<JochoAssessment>;
+    readonly opportunityRef4: $SingleLinkAccessor<LocalStoreRecord>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +78,12 @@ export namespace ArbitrageOpportunity {
     /**
      *   property status: active
      *
+     *   display name: 'EstimatedMagnitude'
+     */
+    readonly estimatedMagnitude: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,9 +102,21 @@ export namespace ArbitrageOpportunity {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RegisteredAt'
      */
     readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +171,7 @@ export interface ArbitrageOpportunity extends $ObjectTypeDefinition {
     strictProps: ArbitrageOpportunity.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ArbitrageOpportunity';
-    description: 'A recorded supply-demand mismatch (arbitrage opportunity) catalogued as a public-good artifact within the Ossekai domain.';
+    description: 'A cataloged supply-demand mismatch (arbitrage opportunity) recorded as a public-good artifact.';
     displayName: 'Arbitrage Opportunity';
     icon: {
       type: 'blueprint';
@@ -148,19 +180,27 @@ export interface ArbitrageOpportunity extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jochoAssessments: $ObjectMetadata.Link<JochoAssessment, true>;
-      localRecords: $ObjectMetadata.Link<LocalStoreRecord, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      opportunity: $ObjectMetadata.Link<JochoAssessment, false>;
+      opportunityRef4: $ObjectMetadata.Link<LocalStoreRecord, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +228,12 @@ export interface ArbitrageOpportunity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EstimatedMagnitude'
+       */
+      estimatedMagnitude: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,9 +252,21 @@ export interface ArbitrageOpportunity extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RegisteredAt'
        */
       registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

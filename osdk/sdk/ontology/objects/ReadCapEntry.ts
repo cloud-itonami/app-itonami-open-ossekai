@@ -17,34 +17,38 @@ import type {
 
 export namespace ReadCapEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'did'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'grantedAt'
-    | 'role'
+    | 'grantedToDid'
+    | 'isRevoked'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'scope'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly jochoAssessment: $SingleLinkAccessor<JochoAssessment>;
+    readonly readCaps: JochoAssessment.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Did'
+     *   display name: 'CreatedAt'
      */
-    readonly did: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -78,9 +82,33 @@ export namespace ReadCapEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Role'
+     *   display name: 'GrantedToDid'
      */
-    readonly role: $PropType['string'] | undefined;
+    readonly grantedToDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsRevoked'
+     */
+    readonly isRevoked: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Scope'
+     */
+    readonly scope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +151,7 @@ export interface ReadCapEntry extends $ObjectTypeDefinition {
     strictProps: ReadCapEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReadCapEntry';
-    description: 'An entry in the read-cap list determining which DIDs may access a sealed jocho assessment.';
+    description: 'An access-control entry governing who may read a sealed jocho assessment.';
     displayName: 'Read Cap Entry';
     icon: {
       type: 'blueprint';
@@ -132,13 +160,13 @@ export interface ReadCapEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      jochoAssessment: $ObjectMetadata.Link<JochoAssessment, false>;
+      readCaps: $ObjectMetadata.Link<JochoAssessment, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -147,15 +175,15 @@ export interface ReadCapEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Did'
+       *   display name: 'CreatedAt'
        */
-      did: $PropertyDef<'string', 'nullable', 'single'>;
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +217,33 @@ export interface ReadCapEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Role'
+       *   display name: 'GrantedToDid'
        */
-      role: $PropertyDef<'string', 'nullable', 'single'>;
+      grantedToDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsRevoked'
+       */
+      isRevoked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Scope'
+       */
+      scope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

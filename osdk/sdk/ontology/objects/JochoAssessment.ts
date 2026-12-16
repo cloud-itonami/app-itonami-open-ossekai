@@ -2,9 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ArbitrageOpportunity } from './ArbitrageOpportunity.js';
-import type { ReadCapEntry } from './ReadCapEntry.js';
 import type { PassphraseDerivation } from './PassphraseDerivation.js';
-import type { LocalStoreRecord } from './LocalStoreRecord.js';
+import type { ReadCapEntry } from './ReadCapEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,7 +19,9 @@ import type {
 
 export namespace JochoAssessment {
   export type PropertyKeys =
+    | 'assessmentAt'
     | 'authorDid'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'encryptionAlgorithm'
@@ -28,25 +29,38 @@ export namespace JochoAssessment {
     | 'executionMode'
     | 'governanceStatus'
     | 'isSealed'
+    | 'jochoIntensity'
+    | 'ontologyVerificationState'
     | 'recipientDid'
-    | 'recordedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly arbitrageOpportunity: $SingleLinkAccessor<ArbitrageOpportunity>;
-    readonly localRecords: LocalStoreRecord.ObjectSet;
-    readonly passphraseDerivation: PassphraseDerivation.ObjectSet;
-    readonly readCapEntries: ReadCapEntry.ObjectSet;
+    readonly assessment: $SingleLinkAccessor<PassphraseDerivation>;
+    readonly assessmentRef3: $SingleLinkAccessor<ReadCapEntry>;
+    readonly assessments: ArbitrageOpportunity.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'AssessmentAt'
+     */
+    readonly assessmentAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'AuthorDid'
      */
     readonly authorDid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +106,27 @@ export namespace JochoAssessment {
     /**
      *   property status: active
      *
+     *   display name: 'JochoIntensity'
+     */
+    readonly jochoIntensity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RecipientDid'
      */
     readonly recipientDid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,7 +169,7 @@ export interface JochoAssessment extends $ObjectTypeDefinition {
     strictProps: JochoAssessment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JochoAssessment';
-    description: "A sealed, AES-GCM-256 encrypted emotional assessment recorded with the author's explicit consent.";
+    description: 'A sealed, consent-based emotional assessment encrypted with AES-GCM-256 and stored locally.';
     displayName: 'Jocho Assessment';
     icon: {
       type: 'blueprint';
@@ -152,16 +178,15 @@ export interface JochoAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      arbitrageOpportunity: $ObjectMetadata.Link<ArbitrageOpportunity, false>;
-      localRecords: $ObjectMetadata.Link<LocalStoreRecord, true>;
-      passphraseDerivation: $ObjectMetadata.Link<PassphraseDerivation, true>;
-      readCapEntries: $ObjectMetadata.Link<ReadCapEntry, true>;
+      assessment: $ObjectMetadata.Link<PassphraseDerivation, false>;
+      assessmentRef3: $ObjectMetadata.Link<ReadCapEntry, false>;
+      assessments: $ObjectMetadata.Link<ArbitrageOpportunity, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +195,21 @@ export interface JochoAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'AssessmentAt'
+       */
+      assessmentAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'AuthorDid'
        */
       authorDid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +255,27 @@ export interface JochoAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'JochoIntensity'
+       */
+      jochoIntensity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RecipientDid'
        */
       recipientDid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

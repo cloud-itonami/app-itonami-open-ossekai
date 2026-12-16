@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace derivePassphraseKey {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -59,8 +65,20 @@ export namespace derivePassphraseKey {
       nullable: false;
       type: 'integer';
     };
-    salt: {
-      displayName: 'Salt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    saltDigest: {
+      displayName: 'SaltDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace derivePassphraseKey {
   };
 
   /**
-   * Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.
+   * Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly derivedAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -99,7 +119,11 @@ export namespace derivePassphraseKey {
 
     readonly iterationCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly salt: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly saltDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace derivePassphraseKey {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.
+     * Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: derivePassphraseKey.Params,
@@ -124,12 +148,13 @@ export namespace derivePassphraseKey {
 }
 
 /**
- * Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.
+ * Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} derivedAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -138,14 +163,16 @@ export namespace derivePassphraseKey {
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isNonExtractable]
  * @param {ActionParam.PrimitiveType<"integer">} iterationCount
- * @param {ActionParam.PrimitiveType<"string">} salt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} saltDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface derivePassphraseKey extends ActionDefinition<derivePassphraseKey.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'derivePassphraseKey';
-    description: 'Derives a non-extractable encryption key from a user-supplied passphrase using PBKDF2-SHA256 with 600000 iterations.';
+    description: 'Derives an encryption key from a passphrase using PBKDF2-SHA256 with 600000 iterations.';
     displayName: 'Derive Passphrase Key';
     modifiedEntities: {
       PassphraseDerivation: {
