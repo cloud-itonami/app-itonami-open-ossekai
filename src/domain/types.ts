@@ -32,6 +32,8 @@
  * integers; scores/confidence are 0-100.
  */
 
+import type { ConsentReceipt } from "./consent.js";
+
 // Plaintext public collection (L2 arbitrage gap catalog).
 export const ARBITRAGE_COLLECTION = "cloud.itonami.apps.openOssekai.arbitrageOpportunity";
 // E2E inner-type NSID (body shape inside the encrypted envelope; L3 jocho PII).
@@ -111,8 +113,9 @@ export interface JochoAssessmentBody {
   resilience: number;
   /** kyu/dan ladder target, e.g. "3-kyu" / "1-dan". */
   targetKyuDan: string;
-  /** DID that granted consent (ADR-0018 Tier-3 gate). */
+  /** DID that granted consent (ADR-0018 Tier-3 gate): the subject, or whom their receipt names. */
   consentDid: string;
+  consentReceipt?: ConsentReceipt;
   assessedAt: string;
 }
 export interface JochoAssessmentView extends JochoAssessmentBody {
@@ -130,6 +133,8 @@ export interface RecordJochoInput {
   resilience: number;
   targetKyuDan: string;
   consentDid: string;
+  /** Needed when consentDid is not subjectDid; checked whenever it is given. */
+  consentReceipt?: ConsentReceipt;
   assessedAt?: string;
   /** Extra DIDs to grant read-cap (owner always included). */
   recipients?: string[];

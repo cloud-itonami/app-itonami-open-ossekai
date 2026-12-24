@@ -9,6 +9,7 @@ import {
   listJocho,
   getJocho,
   coverage,
+  consentSigningText,
 } from "../dist/domain/index.js";
 
 const OWNER = "did:web:open-ossekai.itonami.cloud";
@@ -156,6 +157,88 @@ describe("open-ossekai kotoba (kotoba-E2E split)", () => {
       });
       expect(r.status).toBe("recorded");
       expect((await listJocho(e)).total).toBe(1); // owner reads
+    });
+  });
+
+  describe("jocho consent comes from the subject", () => {
+    const b64url = (b: ArrayBuffer) => Buffer.from(b).toString("base64url");
+    const base58 = (bytes: Uint8Array) => {
+      const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+      let n = BigInt("0x" + Buffer.from(bytes).toString("hex"));
+      let out = "";
+      for (; n > 0n; n /= 58n) out = alphabet[Number(n % 58n)] + out;
+      return out;
+    };
+    const person = async () => {
+      const keys = (await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
+      const raw = new Uint8Array(await crypto.subtle.exportKey("raw", keys.publicKey));
+      return { did: "did:key:z" + base58(Uint8Array.from([0xed, 0x01, ...raw])), key: keys.privateKey };
+    };
+    const at = (minutes: number) => new Date(Date.now() + minutes * 60_000).toISOString();
+    const scores = { engagement: 1, competence: 2, contribution: 3, growth: 4, resilience: 5, targetKyuDan: "3-kyu" };
+    const GUARDIAN = "did:web:guardian.example";
+    const COACH = "did:web:coach.example";
+    let subject: Awaited<ReturnType<typeof person>>;
+    beforeEach(async () => { subject = await person(); });
+
+    const receipt = async (over: object = {}, key = subject.key) => {
+      const r = { assessmentId: "j1", subjectDid: subject.did, consentDid: GUARDIAN, recipients: [COACH], issuedAt: at(-1), expiresAt: at(60), ...over };
+      return { ...r, sig: b64url(await crypto.subtle.sign({ name: "Ed25519" }, key, new TextEncoder().encode(consentSigningText(r)))) };
+    };
+    const record = (over: object = {}) =>
+      recordJocho(e, { assessmentId: "j1", subjectDid: subject.did, consentDid: GUARDIAN, recipients: [COACH], ...scores, ...over });
+    const refused = async (error: string, over: object = {}) => {
+      expect(await record(over)).toEqual({ status: "rejected", error });
+      expect((await listJocho(e)).total).toBe(0);
+    };
+
+    it("accepts the subject's own DID", async () => {
+      expect((await record({ consentDid: subject.did })).status).toBe("recorded");
+    });
+
+    it("refuses another person's DID, and text that is no DID", async () => {
+      await refused("consentNotFromSubject");
+      await refused("consentNotFromSubject", { consentDid: subject.did.slice(0, -1) });
+      await refused("consentNotFromSubject", { consentReceipt: null });
+      await refused("invalidDid", { subjectDid: "someone", consentDid: "someone" });
+      await refused("invalidDid", { consentDid: subject.did + " " });
+    });
+
+    it("accepts a delegate named in a receipt the subject signed, and keeps the receipt", async () => {
+      const consentReceipt = await receipt();
+      expect((await record({ consentReceipt })).status).toBe("recorded");
+      expect((await getJocho(e, { assessmentId: "j1" })).assessment?.consentReceipt).toEqual(consentReceipt);
+    });
+
+    it("refuses an unsigned or wrongly signed receipt", async () => {
+      const good = await receipt();
+      const { sig: _sig, ...unsigned } = good;
+      await refused("consentReceiptMalformed", { consentReceipt: unsigned });
+      await refused("consentReceiptMalformed", { consentReceipt: "yes" });
+      await refused("consentReceiptBadSignature", { consentReceipt: { ...good, sig: "" } });
+      await refused("consentReceiptBadSignature", { consentReceipt: { ...good, sig: "A".repeat(86) } });
+      await refused("consentReceiptBadSignature", { consentReceipt: await receipt({}, (await person()).key) });
+      // Signed for one end date, presented with a later one.
+      await refused("consentReceiptBadSignature", { consentReceipt: { ...good, expiresAt: at(9999) } });
+      // A DID without a key in it cannot sign.
+      await refused("consentReceiptBadSignature", { subjectDid: "did:web:subj.example", consentReceipt: await receipt({ subjectDid: "did:web:subj.example" }) });
+      // A bad receipt is refused even when the DIDs match.
+      await refused("consentReceiptBadSignature", { consentDid: subject.did, consentReceipt: { ...(await receipt({ consentDid: subject.did })), sig: "A".repeat(86) } });
+    });
+
+    it("refuses a receipt for something else", async () => {
+      await refused("consentReceiptMismatch", { consentReceipt: await receipt({ assessmentId: "j2" }) });
+      await refused("consentReceiptMismatch", { consentReceipt: await receipt({ subjectDid: (await person()).did }) });
+      await refused("consentReceiptMismatch", { consentReceipt: await receipt({ consentDid: "did:web:other.example" }) });
+      await refused("consentReceiptMismatch", { consentReceipt: await receipt({ recipients: [] }) });
+      await refused("consentReceiptMismatch", { consentReceipt: await receipt(), recipients: [COACH, "did:web:employer.example"] });
+    });
+
+    it("refuses a receipt outside its time", async () => {
+      await refused("consentReceiptNotValidNow", { consentReceipt: await receipt({ issuedAt: at(-60), expiresAt: at(-1) }) });
+      await refused("consentReceiptNotValidNow", { consentReceipt: await receipt({ issuedAt: at(5) }) });
+      await refused("consentReceiptNotValidNow", { consentReceipt: await receipt({ expiresAt: "2026-99-99T00:00:00Z" }) });
+      await refused("consentReceiptMalformed", { consentReceipt: await receipt({ expiresAt: "never" }) });
     });
   });
 

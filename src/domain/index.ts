@@ -14,3 +14,4 @@ export {
   getJocho,
   coverage,
 } from "./registry.js";
+export { CONSENT_SCHEMA, consentSigningText } from "./consent.js";
