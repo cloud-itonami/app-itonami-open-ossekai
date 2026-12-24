@@ -37,7 +37,7 @@ export const app = {
         {"name": "cursor", "label": "cursor"}
       ],
       run: (store, input) => listArbitrage(store, input) },
-    { name: "recordJocho", label: "情緒を記録 (recordJocho)",
+    { name: "recordJocho", label: "情緒を記録 (recordJocho)", help: "同意は本人のものだけ使えます。consentDid には本人（subjectDid）の DID を入れます。別の DID を入れるときは、本人が署名した consentReceipt が要ります。consentReceipt がない記録は、本人の同意を証明しません。",
       fields: [
         {"name": "assessmentId", "label": "assessmentId", "required": true},
         {"name": "subjectDid", "label": "subjectDid", "required": true},
@@ -48,6 +48,7 @@ export const app = {
         {"name": "resilience", "label": "resilience", "required": true, "type": "number"},
         {"name": "targetKyuDan", "label": "targetKyuDan", "required": true},
         {"name": "consentDid", "label": "consentDid", "required": true},
+        {"name": "consentReceipt", "label": "consentReceipt（JSON）", "type": "json"},
         {"name": "assessedAt", "label": "assessedAt"},
         {"name": "recipients", "label": "recipients", "type": "list"}
       ],

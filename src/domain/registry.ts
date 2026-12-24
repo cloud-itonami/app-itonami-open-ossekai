@@ -15,6 +15,7 @@
  */
 
 import type { LocalStore } from "../local-store.js";
+import { consentProblem } from "./consent.js";
 import {
   ARBITRAGE_COLLECTION,
   JOCHO_INNER_TYPE,
@@ -103,6 +104,8 @@ export async function recordJocho(e: LocalStore, input: RecordJochoInput): Promi
   for (const v of [input.engagement, input.competence, input.contribution, input.growth, input.resilience]) {
     if (!isPct(v)) return { status: "rejected", error: "invalidAxisScore" };
   }
+  const problem = await consentProblem(input);
+  if (problem) return { status: "rejected", error: problem };
   const body: JochoAssessmentBody = {
     assessmentId: input.assessmentId,
     subjectDid: input.subjectDid,
@@ -113,6 +116,7 @@ export async function recordJocho(e: LocalStore, input: RecordJochoInput): Promi
     resilience: input.resilience,
     targetKyuDan: input.targetKyuDan,
     consentDid: input.consentDid,
+    ...(input.consentReceipt ? { consentReceipt: input.consentReceipt } : {}),
     assessedAt: input.assessedAt ?? new Date().toISOString(),
   };
   // Read-cap = owner DID (sender, auto-wrapped) + any explicit consented recipients.

@@ -11,7 +11,7 @@ Tauri **3.0.0-alpha.6** の独立 app（`tauri-runtime-wry`、OS の WebView）�
 | 機会を登録 (registerArbitrage) | — |
 | 機会を見る (getArbitrage) | — |
 | 機会の一覧 (listArbitrage) | — |
-| 情緒を記録 (recordJocho) | — |
+| 情緒を記録 (recordJocho) | 同意は本人のものだけ使えます。consentDid には本人（subjectDid）の DID を入れます。別の DID を入れるときは、本人が署名した consentReceipt が要ります。consentReceipt がない記録は、本人の同意を証明しません。 |
 | 情緒の一覧 (listJocho) | — |
 | 情緒を見る (getJocho) | — |
 | 記録の数 (coverage) | — |
